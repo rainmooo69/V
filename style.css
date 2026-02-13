@@ -1,0 +1,273 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Quicksand', sans-serif;
+}
+
+h1, h2 {
+  font-family: 'Pacifico', cursive;
+  letter-spacing: 1px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    270deg,
+    #6a85ff,
+    #8b5cf6,
+    #c084fc,
+    #6a85ff
+  );
+  background-size: 600% 600%;
+  animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+/* HALAMAN */
+.page {
+  display: none;
+  background: white;
+  width: 90%;
+  max-width: 420px;
+  height: 520px;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: fade 0.5s;
+}
+
+.page.active {
+  display: block;
+}
+
+/* SCROLL */
+.scroll {
+  overflow-y: auto;
+}
+
+/* INPUT */
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+}
+
+/* BUTTON */
+button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #7aa2ff, #ff9ecf);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* PILIHAN YES / NO */
+.choice {
+  display: flex;
+  gap: 10px;
+}
+
+/* PANAH */
+.arrow {
+  font-size: 28px;
+  margin-top: 20px;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+}
+
+/* FOTO */
+img {
+  width: 100%;
+  border-radius: 15px;
+  margin: 10px 0;
+}
+
+/* LOVE */
+.love {
+  font-size: 20px;
+}
+
+/* ANIMASI */
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* EFEK POPPING FOTO */
+.pop {
+  animation: pop 0.6s ease-out;
+}
+
+/* ANIMASI POP */
+@keyframes pop {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* HATI */
+.hearts span {
+  position: fixed;
+  bottom: 0;
+  font-size: 20px;
+  animation: fly 2s ease-out forwards;
+}
+
+/* ANIMASI TERBANG */
+@keyframes fly {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-200px);
+    opacity: 0;
+  }
+}
+ 
+.bengbeng {
+  width: 160px;
+  display: block;
+  margin: 30px auto 0;
+  animation: popIn 0.6s ease forwards, shake 1s infinite;
+  transform-origin: center;
+}
+
+/* efek muncul */
+@keyframes popIn {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* efek goyang */
+@keyframes shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(5deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.pop-photo {
+  width: 180px;
+  display: block;
+  margin: 20px auto;
+  border-radius: 16px;
+  animation: popPhoto 0.6s ease forwards;
+  transform: scale(0.3);
+  opacity: 0;
+}
+
+@keyframes popPhoto {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/*page gif seetting*/
+/*page1*/
+.page {
+  position: relative; /* WAJIB */
+}
+
+.snoopy {
+  width: 250px;
+  display: block;
+  margin: 25px auto 25px;
+}
+
+@keyframes snoopyDance {
+  0% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(5deg) translateY(-5px); }
+  50% { transform: rotate(0deg) translateY(0); }
+  75% { transform: rotate(-5deg) translateY(-5px); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+/*page4*/
+.valentine-gif {
+  width: 200px;
+  display: block;
+  margin: 20px auto;
+  opacity: 0;
+  transform: scale(0.5);
+  animation: gifPop 0.6s ease forwards;
+}
+
+@keyframes gifPop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/*page5*/
+.yes-snoopy {
+  width: 200px;
+  display: block;
+  margin: 25px auto 0;
+  opacity: 0;
+  transform: scale(0.6);
+  animation: snoopyPop 0.6s ease forwards;
+}
+
+@keyframes snoopyPop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/*page6*/
+.no-snoopy {
+  width: 190px;
+  display: block;
+  margin: 25px auto 0;
+  opacity: 0;
+  transform: scale(0.6);
+  animation: noSnoopyIn 0.6s ease forwards;
+}
+
+@keyframes noSnoopyIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

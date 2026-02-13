@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💙💗</title>
+
+  <!-- Menghubungkan CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <audio id="bgMusic">
+    <source src="Laufey - Valentine (Official Audio) [tyKu0uZS86Q].mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="js/script.js"></script>
+
+
+  <!-- PAGE 1: LOGIN / NAME -->
+<div class="page active" id="page1">
+  <h1>Hi 💙</h1>
+
+  <!-- SNOOPY -->
+  <img src="page1.gif" class="snoopy">
+
+  <p>May I have your name, please?</p>
+  <input type="text" id="nameInput" placeholder="Your name..." />
+  <button onclick="startMusic(); goToGreeting()">Next</button>
+</div>
+
+  <!-- PAGE 2: GREETING -->
+<div class="page" id="page2">
+  <h1 id="greetingText"></h1>
+
+  <!-- FOTO POP -->
+  <img src="24 Dachshunds Who'll Make You Go _Aw_.jpg" class="pop-photo">
+
+  <p style="text-align:center;">💗💗💗</p>
+  <div class="arrow" onclick="showPage(3)">➡️</div>
+</div>
+
+
+  <!-- PAGE 3 : APA ITU VALENTINE -->
+<div class="page" id="page3">
+  <h2>What is Valentine’s Day?</h2>
+
+  <p>
+    Valentine’s Day is a day to celebrate love, usually on February 14th. 
+    People use this day to show their love and care to someone special.
+
+    <br>
+    So...
+  </p>
+
+  <!-- FOTO DENGAN EFEK POPPING -->
+  <img
+    class="pop"
+    src="snoopy-removebg-preview.png"
+    alt="Valentine Photo"
+  >
+
+  <button onclick="showPage(4)">Next ➜</button>
+</div>
+
+  <!-- PAGE 4: QUESTION -->
+<div class="page" id="page4">
+  <h1>Will you be my Valentine? 💗</h1>
+
+  <!-- GIF VALENTINE -->
+  <img src="page 4.gif" class="valentine-gif">
+
+  <div class="choice">
+    <button onclick="showPage(5)">Yes 💙</button>
+    <button onclick="showPage(6)">No 💔</button>
+  </div>
+</div>
+
+
+ <!-- PAGE 5: YES -->
+<div class="page" id="page5">
+  <h1>Yippie🥰</h1>
+  <p style="text-align:center;">
+    I’m really glad you said yes. <br>
+    This means a lot to me.
+  </p>
+
+  <!-- SNOOPY GIF -->
+  <img src="page5.gif" class="yes-snoopy">
+
+  <!-- TOMBOL LANJUT KE PESAN -->
+  <button onclick="showPage(7)">Next 💌</button>
+</div>
+
+
+  <!-- PAGE 6: NO -->
+<div class="page" id="page6">
+  <h1>Oh..😥</h1>
+  <p style="text-align:center;">
+    Thanks for your honesty. <br>
+Hope you have a nice day.
+  </p>
+
+  <!-- SNOOPY GIF -->
+  <img src="page6.gif" class="no-snoopy">
+
+  <!-- TOMBOL LANJUT KE PESAN -->
+  <button onclick="showPage(7)">Drop a Message 💌</button>
+</div>
+
+
+  <!-- PAGE 7: MESSAGE -->
+<div class="page" id="page7">
+  <h2>Drop a Message 💙</h2>
+  <p>Leave your message below.</p>
+
+  <textarea id="messageInput"
+    placeholder="Your message..."
+    style="width:100%;height:120px;border-radius:12px;padding:12px;">
+  </textarea>
+
+  <button onclick="sendMessage()">Send Message 💌</button>
+
+  <p id="resultMessage"
+     style="margin-top:20px;color:#4a5cff;">
+  </p>
+
+  <!-- TEMPAT HATI MUNCUL -->
+  <div class="hearts" id="hearts"></div>
+</div>
+
+
+  <!-- Menghubungkan JavaScript -->
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("Ol7c6UFYgPQrrCDby");
+  })();
+</script>
+
+</body>
+</html>
